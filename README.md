@@ -1,17 +1,19 @@
-# Avell OSD · RTSS
+# RivaTuner OSD Independente
+
+[Português (Brasil)](README.md) · [English](README.en.md)
 
 Painel compacto para acompanhar CPU, GPU e FPS durante o jogo. As duas colunas usam o mesmo alinhamento para facilitar a comparação. O perfil funciona no RivaTuner Statistics Server sem depender do HWiNFO.
 
-![Exemplo do painel com CPU, GPU e FPS](preview.svg)
+![Exemplo do painel com CPU, GPU e FPS](preview-PT-BR.svg)
 
-**[Baixar Avell-FPS.ovl](Avell-FPS.ovl?raw=true)** · [Versão sem FPS](Avell-Compacto.ovl?raw=true)
+**[Baixar RTSS-FPS-PT-BR.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-FPS-PT-BR.ovl)** · [Versão sem FPS](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-Compact-PT-BR.ovl)
 
 ## Instalação
 
 1. Baixe o arquivo `.ovl`. Se o GitHub abrir o conteúdo, clique em **Download raw file**.
 2. Copie o arquivo para `C:\Program Files (x86)\RivaTuner Statistics Server\Plugins\Client\Overlays`.
 3. Abra o RTSS e ative **Show On-Screen Display**. Em **Setup → Plugins**, marque **OverlayEditor.dll** e clique em **Aplicar**.
-4. Dê dois cliques em **OverlayEditor.dll**. Em **Layouts → Load**, escolha **Avell-FPS.ovl**. Confirme e abra o jogo.
+4. Dê dois cliques em **OverlayEditor.dll**. Em **Layouts → Load**, escolha **RTSS-FPS-PT-BR.ovl**. Confirme e abra o jogo.
 
 Para alternar o painel com **Home**, habilite **HotkeyHandler.dll** na mesma aba. Abra o plugin, selecione o campo **Toggle On-Screen Display**, pressione **Home** e aplique. O atalho é uma configuração local do RTSS e não acompanha o arquivo de layout.
 
@@ -32,6 +34,6 @@ O painel atualiza a cada 500 ms. Para memória, o layout divide a leitura em MB 
 
 ## Compatibilidade
 
-Desenvolvido em um Avell C62 LIV com RTX 3060 Laptop e RTSS 7.3.7. As leituras dependem dos sensores disponíveis. Em computadores com várias GPUs, confira se **GPU1** corresponde à placa usada no jogo em **Data sources**. Se algum campo ficar em branco, verifique a fonte correspondente no editor. As ventoinhas em RPM não fazem parte deste perfil.
+Testado no RTSS 7.3.7. As leituras dependem dos sensores disponíveis. Em computadores com várias GPUs, confira se **GPU1** corresponde à placa usada no jogo em **Data sources**. Se algum campo ficar em branco, verifique a fonte correspondente no editor. As ventoinhas em RPM não fazem parte deste perfil.
 
 Este projeto contém apenas os layouts e a documentação. O RTSS e seus plugins são distribuídos separadamente.
