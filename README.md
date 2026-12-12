@@ -1,21 +1,45 @@
 # RivaTuner OSD Independente
 
-[Português (Brasil)](README.md) · [English](README.en.md)
+[Português (Brasil)](README.md) · [English](README.en.md)  
+**Windows** · **RTSS 7.3.7** · **Atualização 500 ms**
 
-Painel compacto para acompanhar CPU, GPU e FPS durante o jogo. As duas colunas usam o mesmo alinhamento para facilitar a comparação. O perfil funciona no RivaTuner Statistics Server sem depender do HWiNFO.
+Compare CPU e GPU lado a lado durante o jogo. A versão com FPS mostra também a taxa de quadros atual e o 0,1% low. Os perfis usam os sensores do RTSS e dispensam HWiNFO e MSI Afterburner.
 
-![Exemplo do painel com CPU, GPU e FPS](preview-PT-BR.svg)
+![Prévia com leituras de exemplo](preview-PT-BR.svg)
 
-**[Baixar RTSS-FPS-PT-BR.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-FPS-PT-BR.ovl)** · [Versão sem FPS](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-Compact-PT-BR.ovl)
+## Escolha o perfil
+
+**Comece com GPU1 + FPS.** Basta um arquivo. Se o painel mostrar a placa integrada em vez da dedicada, experimente a versão GPU2. Os números indicam a ordem do RTSS, que pode ser diferente da ordem do Windows.
+
+| Layout | GPU1 | GPU2 |
+| --- | --- | --- |
+| Com FPS e 0,1% low | [RTSS-FPS-PT-BR.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-FPS-PT-BR.ovl) | [RTSS-FPS-PT-BR-GPU2.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-FPS-PT-BR-GPU2.ovl) |
+| Sem FPS | [RTSS-Compact-PT-BR.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-Compact-PT-BR.ovl) | [RTSS-Compact-PT-BR-GPU2.ovl](https://github.com/MaiconDAS/rivatuner-osd-independente/raw/refs/heads/main/RTSS-Compact-PT-BR-GPU2.ovl) |
+
+[Baixar todos os perfis e guias em ZIP](https://github.com/MaiconDAS/rivatuner-osd-independente/archive/refs/heads/main.zip) · [Obter o RTSS](https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/)
 
 ## Instalação
 
-1. Baixe o arquivo `.ovl`. Se o GitHub abrir o conteúdo, clique em **Download raw file**.
-2. Copie o arquivo para `C:\Program Files (x86)\RivaTuner Statistics Server\Plugins\Client\Overlays`.
-3. Abra o RTSS e ative **Show On-Screen Display**. Em **Setup → Plugins**, marque **OverlayEditor.dll** e clique em **Aplicar**.
-4. Dê dois cliques em **OverlayEditor.dll**. Em **Layouts → Load**, escolha **RTSS-FPS-PT-BR.ovl**. Confirme e abra o jogo.
+1. **Prepare o RTSS.** Instale o RivaTuner Statistics Server com o OverlayEditor. Se já usa um painel personalizado, salve uma cópia dele antes de trocar.
+2. **Copie o perfil.** Baixe um arquivo da tabela. Se usou o ZIP, extraia-o. Coloque o `.ovl` em `Plugins\Client\Overlays` dentro da pasta do RTSS. O caminho padrão é `C:\Program Files (x86)\RivaTuner Statistics Server\Plugins\Client\Overlays`.
+3. **Ative o painel.** Abra o RTSS, ligue **Show On-Screen Display** e confira **On-Screen Display support** no perfil do jogo. Em **Setup → Plugins**, marque **OverlayEditor.dll** e clique em **Aplicar**.
+4. **Carregue o arquivo.** Dê dois cliques em **OverlayEditor.dll**, abra **Layouts → Load** e selecione o arquivo copiado. Confirme, mantenha o RTSS aberto e inicie o jogo.
+5. **Confira as leituras.** Entre em uma cena 3D. Veja se o uso e o clock mudam e se a VRAM corresponde à placa usada. No OverlayEditor, **Data sources → Edit** (`Ctrl+D`) mostra as fontes. Compare os valores durante o jogo antes de trocar para GPU2.
 
-Para alternar o painel com **Home**, habilite **HotkeyHandler.dll** na mesma aba. Abra o plugin, selecione o campo **Toggle On-Screen Display**, pressione **Home** e aplique. O atalho é uma configuração local do RTSS e não acompanha o arquivo de layout.
+**Atalho opcional** · Em **Setup → Plugins**, habilite **HotkeyHandler.dll** e abra suas configurações. Selecione **Toggle On-Screen Display**, pressione **Home** e aplique. A tecla é configurada por computador. Para voltar ao painel anterior, carregue o perfil salvo em **Layouts → Load**.
+
+## Compatibilidade e solução de problemas
+
+O painel original foi usado com RTSS 7.3.7 e uma RTX 3060 Laptop. Os arquivos GPU2 foram conferidos por comparação das fontes, mas ainda não foram testados em uma segunda máquina. O suporte varia conforme o driver e os sensores disponíveis.
+
+| Sintoma | O que verificar |
+| --- | --- |
+| Nada aparece | Verifique o RTSS em execução, o plugin e o perfil do jogo. Teste outro jogo para identificar uma restrição específica do aplicativo. |
+| GPU errada | Compare GPU1 e GPU2 com a mesma cena. A versão GPU2 troca as cinco leituras de vídeo juntas. Use GPU1 se não houver um segundo adaptador no RTSS. |
+| Temperatura ou watts ausentes | Confira a leitura correspondente em `Ctrl+D`. O layout não cria sensores que o hardware ou o driver não expõe. |
+| VRAM diferente em placa integrada | A GPU pode compartilhar RAM com o sistema. A leitura não equivale necessariamente à memória dedicada de uma placa de vídeo. |
+| FPS aparece, mas o 0,1% low não | Aguarde a coleta de quadros. Se o PresentMon estiver indisponível, inicie a gravação de estatísticas de benchmark no RTSS para usar o contador alternativo. |
+| Leituras duplicadas | Desative a exibição das mesmas métricas em outros programas de monitoramento. |
 
 ## Como ler o painel
 
@@ -32,8 +56,3 @@ O rodapé mostra duas medidas do jogo. O perfil calcula o 0,1% low dividindo 1.0
 
 O painel atualiza a cada 500 ms. Para memória, o layout divide a leitura em MB por 1.000. A prévia usa valores ilustrativos.
 
-## Compatibilidade
-
-Testado no RTSS 7.3.7. As leituras dependem dos sensores disponíveis. Em computadores com várias GPUs, confira se **GPU1** corresponde à placa usada no jogo em **Data sources**. Se algum campo ficar em branco, verifique a fonte correspondente no editor. As ventoinhas em RPM não fazem parte deste perfil.
-
-Este projeto contém apenas os layouts e a documentação. O RTSS e seus plugins são distribuídos separadamente.
